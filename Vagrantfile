@@ -21,7 +21,21 @@ Vagrant.configure("2") do |config|
     vb.gui    = false
   end
 
-  # Construction de la cible vulnérable
+  # --- VMware Workstation / Fusion / Player -----------------------------
+  # Nécessite le plugin PAYANT HashiCorp :  vagrant plugin install vagrant-vmware-desktop
+  # (+ VMware Utility : https://developer.hashicorp.com/vagrant/install/vmware)
+  # La box ubuntu/focal64 n'a pas d'image VMware -> on bascule sur bento/ubuntu-20.04
+  # UNIQUEMENT pour ce provider (le chemin VirtualBox reste inchangé).
+  # Pas de plugin payant ? Utilisez la construction MANUELLE décrite dans le README.
+  config.vm.provider "vmware_desktop" do |v, override|
+    override.vm.box = "bento/ubuntu-20.04"   # box compatible VMware
+    v.vmx["displayName"] = "NOVABOX"         # nom neutre affiché dans VMware
+    v.memory = 1024
+    v.cpus   = 1
+    v.gui    = false
+  end
+
+  # Construction de la cible vulnérable (identique quel que soit l'hyperviseur)
   config.vm.provision "shell", path: "provision.sh"
 
   # Pour changer les flags/mots de passe au build, décommentez et adaptez :
