@@ -1,0 +1,8 @@
+# Ne JAMAIS publier le corrigé formateur (solution + flags)
+README-FORMATEUR.md
+
+# Vagrant / artefacts locaux
+.vagrant/
+*.log
+*.box
+ubuntu-*.log
