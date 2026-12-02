@@ -4,6 +4,10 @@
 > (host-only) et dans un cadre **autorisé** (cours, lab personnel). Ne jamais l'exposer à
 > Internet. Exploiter un système sans autorisation est illégal.
 
+> 📦 **Ce dépôt contient 2 cibles :**
+> - **NOVABOX** (ce dossier) — chaîne à exploiter « à la main » (recon → SSH → privesc).
+> - **WEBSRV** ([dossier `websrv/`](websrv/)) — faille d'**upload PHP → Meterpreter** avec Metasploit.
+
 ## Prérequis
 
 - **VirtualBox** ([lien](https://www.virtualbox.org/)) **ou VMware** (Workstation / Fusion / Player)
