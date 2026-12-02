@@ -9,7 +9,11 @@
 #  Ubuntu 20.04 neuve :   sudo bash provision.sh
 # =====================================================================
 set -euo pipefail
+# --- Install 100% non-interactive (aucun prompt ne doit bloquer l'etudiant) ---
 export DEBIAN_FRONTEND=noninteractive
+export NEEDRESTART_MODE=a        # redemarre les services sans poser de question
+export NEEDRESTART_SUSPEND=1     # desactive l'ecran violet "services a redemarrer"
+APT_OPTS='-y -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold'
 
 # ---- Flags & mots de passe : AUCUNE valeur en clair dans ce dépôt ----
 # Ils sont GÉNÉRÉS ALÉATOIREMENT à chaque build (uniques par machine). Le formateur
@@ -26,7 +30,7 @@ SVC_PASS="${SVC_PASS:-$(rnd)$(rnd)}"
 
 echo "[*] 1/7 Paquets..."
 apt-get update -y
-apt-get install -y apache2 php libapache2-mod-php openssh-server sudo
+apt-get install $APT_OPTS apache2 php libapache2-mod-php openssh-server sudo
 
 echo "[*] 2/7 Site web + flag1 (dans un commentaire HTML)..."
 rm -f /var/www/html/index.html
