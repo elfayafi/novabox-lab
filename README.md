@@ -23,14 +23,27 @@
    ```bash
    cd novabox-lab
    ```
-3. **Construire et démarrer la VM**
+3. **Choisir ton adresse** (dans le sous-réseau host-only de ta Kali)
+   Sur **Kali**, regarde ton sous-réseau host-only :
+   ```bash
+   hostname -I      # ex. 192.168.56.10  ->  sous-réseau 192.168.56.0/24
+   ```
+   Prends une IP libre du **même /24** pour la cible (ex. `192.168.56.120`).
+   Par défaut la VM prend `192.168.56.120` ; pour une autre plage, passe ton IP :
+   ```bash
+   NOVABOX_IP=192.168.X.120 vagrant up
+   ```
+   (ou édite la ligne `NOVABOX_IP = ...` en haut du `Vagrantfile`).
+
+4. **Construire et démarrer la VM**
    ```bash
    vagrant up
    ```
    (Au premier lancement, le téléchargement de l'image Ubuntu et l'installation prennent
    quelques minutes.)
 
-4. **La cible est prête** sur l'adresse host-only **`192.168.56.120`**.
+5. **La cible est prête** sur l'adresse host-only que tu as choisie
+   (par défaut **`192.168.56.120`**).
 
 ## Installation sur VMware
 

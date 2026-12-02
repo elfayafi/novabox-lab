@@ -7,12 +7,22 @@
 #  IP cible (host-only) : 192.168.56.120  (modifiable ci-dessous
 #            ou via :  NOVABOX_IP=192.168.56.130 vagrant up )
 # =====================================================================
+# =====================================================================
+#  >>> A ADAPTER PAR L'ETUDIANT : plage d'adresses host-only <<<
+#  Mets une IP dans le MEME sous-reseau que ta Kali.
+#    - sur Kali :  hostname -I   (ex. 192.168.56.10  ->  sous-reseau 192.168.56.0/24)
+#    - choisis alors une IP libre du meme /24 pour la cible, ex. 192.168.56.120
+#  Tu peux soit editer la ligne ci-dessous, soit la passer au lancement :
+#    NOVABOX_IP=192.168.X.120 vagrant up
+# =====================================================================
+NOVABOX_IP = ENV.fetch("NOVABOX_IP", "192.168.56.120")
+
 Vagrant.configure("2") do |config|
   config.vm.box      = "ubuntu/focal64"      # Ubuntu Server 20.04
   config.vm.hostname = "novabox"
 
   # Carte host-only : c'est par CETTE IP que les étudiants attaquent.
-  config.vm.network "private_network", ip: ENV.fetch("NOVABOX_IP", "192.168.56.120")
+  config.vm.network "private_network", ip: NOVABOX_IP
 
   config.vm.provider "virtualbox" do |vb|
     vb.name   = "NOVABOX"        # nom neutre affiché dans VirtualBox
